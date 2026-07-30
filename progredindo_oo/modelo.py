@@ -71,20 +71,39 @@ class Series(programas):
     def curtida(self):
         self._curtir += 1
 
+class Playlist:
+    def __init__(self, nomePl, elementos):
+        self.nomePl =nomePl
+        self.elementos = elementos
+
+    def tamanho(self):
+        return len(self.elementos)
 #Instanciar é salvar em uma variável
 
+# Series
 aventuras_superman = Series("Minhas Aventuras com Superman", 2023, 3)
 aventuras_superman.curtida()
 
 print(f"\nNome: {aventuras_superman.valor_nome} - Ano: {aventuras_superman.ano} - Temporadas: {aventuras_superman.temporadas} - curtidas {aventuras_superman.valor_curtir}")
 
+#filme
+gato_de_botas = Filmes("gato_de_botas" , 2011 , 130)
+coraline = Filmes("coraline", 2009,140)
 avatar = Filmes("Avatar", 2009, 177)
+avatar.curtida()
 print(f"\nNome: {avatar.valor_nome} - Ano: {avatar.ano} - Duração: {avatar.duracao} - curtidas {avatar.valor_curtir}")
 
-filmes_series = [aventuras_superman, avatar]
+filmes_series = [avatar, aventuras_superman , coraline, gato_de_botas]
 
-for programas in filmes_series: 
+
+plFim_de_semana = Playlist("fim de semana",filmes_series)
+
+for programas in plFim_de_semana.elementos: 
     print(programas)
     #programas.__str__()
-        
+
+#nome, programas, tamanho( )
     
+
+
+    #nomepl = nome de playlist
