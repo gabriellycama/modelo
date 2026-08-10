@@ -78,17 +78,26 @@ class Playlist:
 
     def tamanho(self):
         return len(self.elementos)
+    
+    def __getitem__(self, item):
+        return self.elementos[item]
+
+        
+
 #Instanciar é salvar em uma variável
 
 # Series
 aventuras_superman = Series("Minhas Aventuras com Superman", 2023, 3)
 aventuras_superman.curtida()
 
+
 print(f"\nNome: {aventuras_superman.valor_nome} - Ano: {aventuras_superman.ano} - Temporadas: {aventuras_superman.temporadas} - curtidas {aventuras_superman.valor_curtir}")
 
 #filme
 gato_de_botas = Filmes("gato_de_botas" , 2011 , 130)
+gato_de_botas.curtida()
 coraline = Filmes("coraline", 2009,140)
+coraline.curtida()
 avatar = Filmes("Avatar", 2009, 177)
 avatar.curtida()
 print(f"\nNome: {avatar.valor_nome} - Ano: {avatar.ano} - Duração: {avatar.duracao} - curtidas {avatar.valor_curtir}")
@@ -107,3 +116,17 @@ for programas in plFim_de_semana.elementos:
 
 
     #nomepl = nome de playlist
+
+
+
+    #python data model
+    #inicializaçao:__init__
+    #representaçao:__str__,__repr__
+    #container/sequencia:__contains__,__iter__,__leb__,__getitem__
+    #numericas:__add__,__sub__,__mul__,__mod__
+
+    #python data model, exemplos
+    #inicializaçao:obj = novo()
+    #representaçao:print(obj),str(obj),repr(obj)
+    #cotainer/sequencia: len(obj),item in obj, for in obj,obj[2:3]
+    #numericas:obj+outros_obj, obj*obj
